@@ -1,0 +1,9 @@
+body {
+    background: #16171d;
+    color: #9ca3af;
+}
+
+.app {
+    display: flex;
+
+}
