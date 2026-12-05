@@ -22,7 +22,7 @@ class Student(Base):
     year_of_study: Mapped[int]
 
     user = relationship('User', back_populates='student_profile')
-    conversations = relationship('Conversation', back_populates='student')
+    chats = relationship('Chat', back_populates='student')
 
     @property
     def email(self) -> str:

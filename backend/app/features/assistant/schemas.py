@@ -1,3 +1,5 @@
+import uuid
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -11,3 +13,18 @@ class PromptRequest(PromptBase):
 
 class PromptResponse(PromptBase):
     model_config = ConfigDict(from_attributes=True)
+
+
+class ChatBase(BaseModel):
+    pass
+
+
+class ChatCreate(ChatBase):
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ChatResponse(ChatBase):
+    model_config = ConfigDict(from_attributes=True)
+    
+    id: uuid.UUID
+    student_id: uuid.UUID

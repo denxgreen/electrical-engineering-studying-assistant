@@ -13,8 +13,6 @@ class AuthService:
         if not user or not verify_password(password, user.password_hash):
             return None
 
-        print('Point')
-
         return user
         
     def login(self, email: str, password: str) -> str | None:

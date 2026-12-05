@@ -40,3 +40,8 @@ class UserService:
         self._session.refresh(user)
 
         return user
+
+    def upload_users(self, users_info: list[str]) -> list[User]:
+        users = list()
+
+        return users
