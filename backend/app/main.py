@@ -6,7 +6,6 @@ from core.config import settings
 from db.session import create_tables
 from features.assistant.router import router as assistant_router
 from features.auth.router import router as auth_router
-from features.conversations.router import router as conversations_router
 from features.students.router import router as students_router
 from features.teachers.router import router as teachers_router
 from features.users.router import router as users_router
@@ -18,13 +17,13 @@ app = FastAPI()
 
 app.include_router(assistant_router)
 app.include_router(auth_router)
-#app.include_router(conversations_router)
 app.include_router(students_router)
 app.include_router(teachers_router)
 app.include_router(users_router)
 
 origins = [
-    'http://localhost:3000'
+    'http://localhost:3000',
+    'http://localhost:5173'
 ]
 
 app.add_middleware(

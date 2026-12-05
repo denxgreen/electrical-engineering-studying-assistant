@@ -1,5 +1,5 @@
 .env
 .venv
+claude-code
 node_modules
-package-lock.json
 pyrightconfig.json

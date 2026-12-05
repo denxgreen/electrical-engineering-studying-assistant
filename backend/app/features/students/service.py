@@ -6,9 +6,10 @@ from features.users.models import UserRole
 from features.users.service import UserService
 
 
-class StudentService(UserService):
-    def __init__(self, session: Session):
-        super().__init__(session)
+class StudentService:
+    def __init__(self, session: Session, users: UserService):
+        self._session = session
+        self._users = users
 
     def get_students(self) -> list[Student]:
         result = self._session.execute(select(Student))
@@ -18,7 +19,7 @@ class StudentService(UserService):
         return list(students)
 
     def create_student(self, email: str, password: str, year_of_study: int) -> Student:
-        user = super().create_user(email, password, UserRole.STUDENT)
+        user = self._users.create_user(email, password, UserRole.STUDENT)
         
         student = Student(year_of_study=year_of_study, user=user)
 
