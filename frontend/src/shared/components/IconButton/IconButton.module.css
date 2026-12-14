@@ -1,0 +1,42 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.sm {
+  width: 28px;
+  height: 28px;
+}
+.md {
+  width: 36px;
+  height: 36px;
+}
+
+.primary {
+  background: var(--color-bg-accent);
+  color: var(--color-text-on-accent);
+}
+.primary:hover:not(:disabled) {
+  background: var(--color-bg-accent-hover);
+}
+.primary:active:not(:disabled) {
+  background: var(--color-bg-accent-active);
+}
+
+.ghost {
+  color: var(--color-text-secondary);
+}
+.ghost:hover:not(:disabled) {
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+}
+
+.iconButton:disabled {
+  opacity: 0.4;
+}

@@ -1,0 +1,88 @@
+/* Toolbar with overlay toggles; hidden once both panels are inline. */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  border: 0;
+  background: rgb(0 0 0 / 0.5);
+}
+
+/* Sidebar is inline from 768px: toggle only below. */
+@media (min-width: 768px) {
+  .toggleSidebar,
+  .backdrop {
+    display: none;
+  }
+}
+
+/* Chat is inline from 1200px: toggle only below. */
+@media (min-width: 1200px) {
+  .toggleChat {
+    display: none;
+  }
+  .toolbar {
+    display: none;
+  }
+}
+
+/* Overlay mode: panel slides over the content. */
+@media (max-width: 767px) {
+  .sidebar.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 20;
+    width: min(var(--sidebar-width), 100vw);
+    border-right: var(--border-default);
+  }
+}
+
+@media (max-width: 1199px) {
+  .chat.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 20;
+    width: min(var(--chat-width), 100vw);
+    background: var(--color-bg-surface);
+    border-left: var(--border-default);
+  }
+}
+
+/* At 768–1199px the sidebar is inline, so its toggle is hidden and the
+   backdrop is only meaningful for the chat overlay. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .toggleChat {
+    margin-inline-start: auto;
+  }
+  .backdrop {
+    display: block;
+  }
+}
+
+/* Inline chat panel look (overlay mode brings its own background + border). */
+@media (min-width: 1200px) {
+  .chat {
+    background: var(--color-bg-surface);
+    border: var(--border-default);
+    border-radius: var(--radius-md);
+  }
+}
+
+/* Nothing left in the toolbar once the sidebar is inline and there is no chat. */
+@media (min-width: 768px) {
+  .toolbar:not(:has(.toggleChat)) {
+    display: none;
+  }
+}

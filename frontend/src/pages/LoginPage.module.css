@@ -1,0 +1,30 @@
+/* Figma: Login. Heading 24/semibold, 40px above the form; inputs 10px apart, button 30px below. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-10);
+  /* The auth shell's grid track shrinks to content, so a % width can't resolve. */
+  width: min(var(--container-sm), calc(100vw - 2 * var(--container-padding)));
+}
+
+.heading {
+  max-inline-size: 10em;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-strong);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

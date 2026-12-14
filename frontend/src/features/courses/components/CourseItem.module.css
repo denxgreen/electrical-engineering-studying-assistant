@@ -1,0 +1,27 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 30px;
+  padding: var(--space-1) var(--space-1-5);
+  border-radius: var(--radius-md);
+  text-align: left;
+  color: var(--color-text-primary);
+}
+
+.row:hover {
+  background: var(--color-bg-raised);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-1-5);
+}

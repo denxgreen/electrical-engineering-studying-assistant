@@ -1,6 +1,7 @@
+export type UserRole = 'student' | 'teacher'
 
-export type User = {
-    id: string;
-    email: string;
-    role: "ADMIN" | "TEACHER" | "STUDENT";
-};
+export interface User {
+  id: string
+  name: string
+  role: UserRole
+}

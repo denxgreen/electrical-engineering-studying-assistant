@@ -1,0 +1,19 @@
+.topic {
+  display: block;
+  padding: var(--space-2) 10px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast);
+}
+
+.topic:hover {
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+}
+
+/* NavLink sets aria-current="page" on the active route. */
+.topic[aria-current='page'] {
+  background: var(--color-bg-accent);
+  color: var(--color-text-on-accent);
+}

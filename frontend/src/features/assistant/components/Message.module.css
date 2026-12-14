@@ -1,0 +1,26 @@
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 85%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* variant: role=user */
+.user {
+  align-self: flex-end;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-accent);
+  color: var(--color-text-on-accent);
+  border-radius: var(--radius-md);
+}
+
+/* variant: role=assistant */
+.assistant {
+  align-self: flex-start;
+}
+
+.actions {
+  display: flex;
+}

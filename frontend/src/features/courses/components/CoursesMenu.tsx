@@ -1,13 +1,18 @@
-import type { Course } from "../types";
-import CourseItem from "./CourseItem"
+import { getCourses } from '../data'
+import { CourseItem } from './CourseItem'
+import styles from './CoursesMenu.module.css'
 
-export default function CoursesMenu({courses} : {courses:Array<Course>}) {
-
-    return (
-	<ul className="course-menu">
-	    {courses.map((course) => (
-		<CourseItem title={course.title} key={course.id} />
-	    ))}	
-	</ul>
-    );
+export function CoursesMenu() {
+  return (
+    <nav aria-labelledby="courses-menu-label" className={styles.menu}>
+      <h2 id="courses-menu-label" className={styles.label}>
+        Courses
+      </h2>
+      <ul className={styles.list}>
+        {getCourses().map((course) => (
+          <CourseItem key={course.id} course={course} />
+        ))}
+      </ul>
+    </nav>
+  )
 }
