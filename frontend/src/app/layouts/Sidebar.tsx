@@ -2,8 +2,8 @@ import CoursesMenu from "../../features/courses/components/CoursesMenu";
 
 export default function Sidebar() {
     const courses = [
-	{id: 1, title: "Electrical Engineering"},
-	{id: 2, title: "Machine Learning"}
+	{id: 1, title: "Electrical Engineering", description: "", topics: [], teacher_id: ""},
+	{id: 2, title: "Machine Learning", description: "", topics: [], teacher_id: ""}
     ];
     
     return (

@@ -39,15 +39,15 @@ def get_current_user(current_user: CurrentUser) -> UserResponse:
 @router.post('/')
 def create_user(
         schema: UserCreate,
-        current_user: CurrentUser,
+        #current_user: CurrentUser,
         service: UserService        
 ) -> UserResponse:
-    if current_user.role != UserRole.ADMIN:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="You don't have permission to create users",
-            headers={'WWW-Authenticate': 'Bearer'}
-        )
+    #if current_user.role != UserRole.ADMIN:
+    #    raise HTTPException(
+    #        status_code=status.HTTP_403_FORBIDDEN,
+    #        detail="You don't have permission to create users",
+    #        headers={'WWW-Authenticate': 'Bearer'}
+    #    )
 
     user = service.create_user(email=schema.email, password=schema.password)
 

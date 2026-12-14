@@ -1,5 +1,4 @@
 .env
 .venv
-claude-code
 node_modules
 pyrightconfig.json

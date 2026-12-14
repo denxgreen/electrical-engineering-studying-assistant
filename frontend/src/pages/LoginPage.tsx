@@ -14,7 +14,7 @@ export default function LoginPage() {
 		    <form className="login-form">
 			<Input className="login-input" type="email" placeholder="Email" required={true} />
 			<Input className="login-input" type="password" placeholder="Password" required={true} />
-			<Button type='submit' text='Log in'/>
+			<Button className="login-submit" type='submit'>Log in</Button>
 		    </form>
 		</div>
 	    </main>

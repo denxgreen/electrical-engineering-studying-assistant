@@ -35,7 +35,7 @@ def create_student(
         service: StudentService
 ) -> StudentResponse:
     if current_user.role is not UserRole.ADMIN and current_user.role is not UserRole.TEACHER:
-        raise HTTPException(
+        raise HTTPException( 
             status_code=status.HTTP_403_FORBIDDEN,
             detail="You don't have permission to list students",
             headers={'WWW-Authenticate': 'Bearer'}

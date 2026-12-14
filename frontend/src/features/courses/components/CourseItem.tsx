@@ -2,8 +2,8 @@ import TopicsMenu from "./TopicsMenu"
 
 export default function CourseItem({title} : {title:string}) {
     const topics = [
-	{id: 1, title: "Basics"},
-	{id: 2, title: "Circuits"}
+	{id: 1, title: "Basics", content: "Those are the basics of elen.", course_id: 1},
+	{id: 2, title: "Circuits", content: "", course_id: 1}
     ];
     
     return (

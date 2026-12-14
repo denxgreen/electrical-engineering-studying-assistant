@@ -22,6 +22,7 @@ class Teacher(Base):
     title: Mapped[str]
 
     user = relationship('User', back_populates='teacher_profile')
+    courses = relationship('Course', back_populates='teacher')
     
     @property
     def email(self) -> str:
