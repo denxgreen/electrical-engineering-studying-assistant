@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react'
 import { Icon } from '../Icon'
 import type { IconName } from '../Icon'
+import { cx } from '@/shared/lib/cx'
 import styles from './IconButton.module.css'
 
 type IconButtonProps = Omit<ComponentProps<'button'>, 'children' | 'aria-label'> & {
@@ -27,9 +28,7 @@ export function IconButton({
       type={type}
       aria-label={label}
       title={label}
-      className={[styles.iconButton, styles[variant], styles[size], className]
-        .filter(Boolean)
-        .join(' ')}
+      className={cx(styles.iconButton, styles[variant], styles[size], className)}
       {...rest}
     >
       <Icon name={icon} size={iconSize} />

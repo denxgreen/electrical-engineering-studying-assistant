@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IconButton } from '../../../shared/components/IconButton'
+import { IconButton } from '@/shared/components/IconButton'
 import styles from './ChatBox.module.css'
 
 type ChatBoxProps = {

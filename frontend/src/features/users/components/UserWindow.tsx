@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { Icon } from '../../../shared/components/Icon'
-import { IconButton } from '../../../shared/components/IconButton'
+import { Icon } from '@/shared/components/Icon'
+import { IconButton } from '@/shared/components/IconButton'
 import { getCurrentUser } from '../data'
+import { cx } from '@/shared/lib/cx'
 import styles from './UserWindow.module.css'
 
 export function UserWindow() {
@@ -33,7 +34,7 @@ export function UserWindow() {
       <div className={styles.info}>
         <Icon name="user" size={48} />
         <div className={styles.text}>
-          <span className={`${styles.name} truncate`}>{user.name}</span>
+          <span className={cx(styles.name, 'truncate')}>{user.name}</span>
           <span className={styles.role}>{user.role}</span>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react'
+import { cx } from '@/shared/lib/cx'
 import styles from './Button.module.css'
 
 type ButtonProps = ComponentProps<'button'> & {
@@ -14,8 +15,11 @@ export function Button({
   className,
   ...rest
 }: ButtonProps) {
-  const classes = [styles.button, styles[variant], fullWidth && styles.fullWidth, className]
-    .filter(Boolean)
-    .join(' ')
-  return <button type={type} className={classes} {...rest} />
+  return (
+    <button
+      type={type}
+      className={cx(styles.button, styles[variant], fullWidth && styles.fullWidth, className)}
+      {...rest}
+    />
+  )
 }

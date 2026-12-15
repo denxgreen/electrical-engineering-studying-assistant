@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { IconButton } from '../../../shared/components/IconButton'
+import { IconButton } from '@/shared/components/IconButton'
 import type { Message as MessageType } from '../types'
+import { cx } from '@/shared/lib/cx'
 import styles from './Message.module.css'
 
 export function Message({ message }: { message: MessageType }) {
@@ -17,11 +18,11 @@ export function Message({ message }: { message: MessageType }) {
   }
 
   if (message.role === 'user') {
-    return <div className={`${styles.message} ${styles.user}`}>{message.content}</div>
+    return <div className={cx(styles.message, styles.user)}>{message.content}</div>
   }
 
   return (
-    <div className={`${styles.message} ${styles.assistant}`}>
+    <div className={cx(styles.message, styles.assistant)}>
       <p>{message.content}</p>
       <div className={styles.actions}>
         <IconButton

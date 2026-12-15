@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Logo } from '../../../shared/components/Logo'
+import { Logo } from '@/shared/components/Logo'
 import { useChat } from '../useChat'
 import { ChatBox } from './ChatBox'
 import { Message } from './Message'

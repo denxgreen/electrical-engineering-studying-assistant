@@ -1,4 +1,5 @@
 import type { Topic, TopicBlock } from '../types'
+import { cx } from '@/shared/lib/cx'
 import styles from './TopicDisplay.module.css'
 
 function Block({ block }: { block: TopicBlock }) {
@@ -6,7 +7,7 @@ function Block({ block }: { block: TopicBlock }) {
     case 'text':
       return <p>{block.text}</p>
     case 'formula':
-      return <p className={`${styles.formula} text-code`}>{block.text}</p>
+      return <p className={cx(styles.formula, 'text-code')}>{block.text}</p>
     case 'list':
       return (
         <ul className={styles.list}>

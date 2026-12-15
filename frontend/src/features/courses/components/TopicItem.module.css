@@ -17,3 +17,7 @@
   background: var(--color-bg-accent);
   color: var(--color-text-on-accent);
 }
+
+.title {
+  display: block;
+}

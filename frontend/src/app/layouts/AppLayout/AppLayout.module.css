@@ -1,4 +1,34 @@
-/* Toolbar with overlay toggles; hidden once both panels are inline. */
+/* App shell: sidebar | main | chat.
+ *
+ *   < 768px      one column. Sidebar and chat open as overlays from the toolbar.
+ *   768–1199px   sidebar | main. Chat is still an overlay.
+ *   >= 1200px    sidebar | main | chat (no chat column on routes without a topic).
+ */
+
+/* ---------- Base (< 768px) ---------- */
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100dvh;
+  padding: var(--panel-inset);
+  gap: var(--panel-gap);
+}
+
+.sidebar,
+.chat {
+  display: none;
+  min-height: 0;
+  background: var(--color-bg-surface);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Toolbar with the toggles that open the overlay panels. */
 .toolbar {
   display: flex;
   justify-content: space-between;
@@ -14,25 +44,7 @@
   background: rgb(0 0 0 / 0.5);
 }
 
-/* Sidebar is inline from 768px: toggle only below. */
-@media (min-width: 768px) {
-  .toggleSidebar,
-  .backdrop {
-    display: none;
-  }
-}
-
-/* Chat is inline from 1200px: toggle only below. */
-@media (min-width: 1200px) {
-  .toggleChat {
-    display: none;
-  }
-  .toolbar {
-    display: none;
-  }
-}
-
-/* Overlay mode: panel slides over the content. */
+/* ---------- Overlay panels ---------- */
 @media (max-width: 767px) {
   .sidebar.open {
     display: flex;
@@ -55,34 +67,58 @@
     inset-inline-end: 0;
     z-index: 20;
     width: min(var(--chat-width), 100vw);
-    background: var(--color-bg-surface);
     border-left: var(--border-default);
   }
 }
 
-/* At 768–1199px the sidebar is inline, so its toggle is hidden and the
-   backdrop is only meaningful for the chat overlay. */
-@media (min-width: 768px) and (max-width: 1199px) {
+/* ---------- >= 768px: sidebar is inline ---------- */
+@media (min-width: 768px) {
+  .shell {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    padding: var(--panel-inset) var(--panel-inset) var(--panel-inset) 0;
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    margin-block: calc(-1 * var(--panel-inset)); /* full-height, flush left */
+    border-right: var(--border-default);
+  }
+
+  .toggleSidebar {
+    display: none;
+  }
+
   .toggleChat {
     margin-inline-start: auto;
   }
-  .backdrop {
-    display: block;
+
+  /* Nothing left in the toolbar when there is no chat to toggle. */
+  .noChat .toolbar {
+    display: none;
   }
 }
 
-/* Inline chat panel look (overlay mode brings its own background + border). */
+/* ---------- >= 1200px: chat is inline too ---------- */
 @media (min-width: 1200px) {
+  .shell {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--chat-width);
+  }
+
+  .noChat {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+
   .chat {
-    background: var(--color-bg-surface);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     border: var(--border-default);
     border-radius: var(--radius-md);
   }
-}
 
-/* Nothing left in the toolbar once the sidebar is inline and there is no chat. */
-@media (min-width: 768px) {
-  .toolbar:not(:has(.toggleChat)) {
+  .toolbar,
+  .backdrop {
     display: none;
   }
 }

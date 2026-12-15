@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import type { ComponentProps } from 'react'
+import { cx } from '@/shared/lib/cx'
 import styles from './Input.module.css'
 
 type InputProps = ComponentProps<'input'> & {
@@ -23,7 +24,7 @@ export function Input({ label, hint, error, id, className, ...rest }: InputProps
       )}
       <input
         id={inputId}
-        className={[styles.input, className].filter(Boolean).join(' ')}
+        className={cx(styles.input, className)}
         aria-invalid={error ? true : undefined}
         aria-describedby={hasMessage ? messageId : undefined}
         {...rest}
