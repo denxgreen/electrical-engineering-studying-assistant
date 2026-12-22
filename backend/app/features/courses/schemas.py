@@ -1,6 +1,6 @@
 import uuid
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class CourseBase(BaseModel):
@@ -10,7 +10,7 @@ class CourseBase(BaseModel):
 
 
 class CourseCreate(CourseBase):
-    model_config = ConfigDict(from_attributes=True)
+    pass
 
 
 class CourseResponse(CourseBase):
@@ -19,17 +19,26 @@ class CourseResponse(CourseBase):
     teacher_id: uuid.UUID
 
 
+class CourseUpdate(BaseModel):
+    title: str | None = Field(default=None)
+    description: str | None = Field(default=None)
+
+
 class TopicBase(BaseModel):
     id: int
     title: str
     content: str
-    course_id: int
 
 
 class TopicCreate(TopicBase):
-    model_config = ConfigDict(from_attributes=True)
+    pass
 
 
 class TopicResponse(TopicBase):
     model_config = ConfigDict(from_attributes=True)
+
+
+class TopicUpdate(BaseModel):
+    title: str | None = Field(default=None)
+    content: str | None = Field(default=None)
 

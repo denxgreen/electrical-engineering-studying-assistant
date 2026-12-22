@@ -29,6 +29,6 @@ class Topic(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     title: Mapped[str]
     content: Mapped[str]
-    course_id: Mapped[int] = mapped_column(Integer)
+    course_id: Mapped[int]
 
     course = relationship('Course', back_populates='topics')
