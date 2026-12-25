@@ -1,4 +1,4 @@
-from core.security import create_access_token, verify_password
+from core.security import create_access_token, hash_password, verify_password
 from features.users.models import User
 from features.users.service import UserService
 
@@ -11,6 +11,8 @@ class AuthService:
         user = self._users.get_user_by_email(email)
 
         if not user or not verify_password(password, user.password_hash):
+            verify_password(password, hash_password(password))
+
             return None
 
         return user

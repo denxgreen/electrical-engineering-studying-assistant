@@ -1,6 +1,7 @@
 from typing import Annotated
+import uuid
 
-from fastapi import Depends
+from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 
 from core.security import verify_access_token
@@ -18,16 +19,24 @@ def get_auth_service(users: UserService) -> service.AuthService:
 def get_current_user(
         token: Annotated[str, Depends(oauth2_scheme)],
         users: UserService
-) -> User | None:
+) -> User:
     user_id = verify_access_token(token)
 
     if user_id is None:
-        return None
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid token",
+            headers={'WWW-Authenticate': 'Bearer'}
+        )
     
-    user = users.get_user_by_id(user_id)
+    user = users.get_user_by_id(uuid.UUID(user_id))
 
     if not user:
-        return None
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid token",
+            headers={'WWW-Authenticate': 'Bearer'}
+        )
 
     return user
 
