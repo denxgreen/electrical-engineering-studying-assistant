@@ -1,6 +1,9 @@
+import uuid
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from core.security import hash_password
 from features.students.models import Student
 from features.users.models import UserRole
 from features.users.service import UserService
@@ -28,3 +31,27 @@ class StudentService:
         self._session.refresh(student)
 
         return student 
+
+    def get_student_by_id(self, id: uuid.UUID) -> Student | None:
+        result = self._session.execute(select(Student).where(Student.user_id == id))
+
+        student = result.scalars().first()
+
+        return student 
+
+    def update_student(self, student: Student, update_data: dict) -> Student:
+        for field, value in update_data.items():
+            if field == "email":
+                student.user.email = value.lower()
+            elif field == "password":
+                student.user.password_hash = hash_password(value)
+            else:
+                setattr(student, field, value)
+
+        self._session.commit()
+        self._session.refresh(student)
+
+        return student 
+
+    def delete_student(self, student: Student) -> None:
+        self._users.delete_user(student.user)

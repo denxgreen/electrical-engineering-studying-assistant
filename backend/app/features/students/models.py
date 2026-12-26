@@ -27,3 +27,7 @@ class Student(Base):
     @property
     def email(self) -> str:
         return self.user.email
+    
+    @email.setter
+    def email(self, value):
+        self.user.email = value
