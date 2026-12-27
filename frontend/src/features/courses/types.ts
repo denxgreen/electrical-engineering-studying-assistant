@@ -1,18 +1,12 @@
-export type TopicBlock =
-  | { type: 'text'; text: string }
-  | { type: 'list'; items: string[] }
-  | { type: 'formula'; text: string }
-
 export interface Topic {
-  id: string
-  courseId: string
+  id: number
+  courseId: number
   title: string
-  subheading: string
-  blocks: TopicBlock[]
+  content: string
 }
 
 export interface Course {
-  id: string
+  id: number
   title: string
-  topics: Topic[]
+  description: string
 }

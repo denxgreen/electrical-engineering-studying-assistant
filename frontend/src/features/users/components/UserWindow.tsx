@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { Icon } from '@/shared/components/Icon'
 import { IconButton } from '@/shared/components/IconButton'
 import { getCurrentUser } from '../data'
+import { clearToken } from '@/shared/lib/api'
 import { cx } from '@/shared/lib/cx'
 import styles from './UserWindow.module.css'
 
@@ -53,7 +54,10 @@ export function UserWindow() {
             type="button"
             role="menuitem"
             className={styles.menuItem}
-            onClick={() => navigate('/login')}
+            onClick={() => {
+              clearToken()
+              navigate('/login')
+            }}
           >
             <Icon name="log-out" />
             Log out
